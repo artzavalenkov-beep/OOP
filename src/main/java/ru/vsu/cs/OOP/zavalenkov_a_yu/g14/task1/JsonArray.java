@@ -15,4 +15,75 @@ public class JsonArray {
         }
         return values.get(index);
     }
+    public int getInt(int index) {
+        Object value = getValue(index);
+        if (value == null) {
+            throw new NullException("Элемент с индексом " + index + " равен null");
+        }
+        if (!(value instanceof Integer)) {
+            throw new TypeException("Элемент с индексом " + index + ": ожидался int");
+        }
+        else  {
+            return (Integer) value;
+        }
+    }
+
+    public String getString(int index) {
+        Object value = getValue(index);
+        if (value == null) {
+            throw new NullException("Элемент с индексом " + index + " равен null");
+        }
+        if (!(value instanceof String)) {
+            throw new TypeException("Элемент с индексом " + index + ": ожидалась String");
+        }
+        else {
+            return (String) value;
+        }
+    }
+
+    public boolean getBoolean(int index) {
+        Object value = getValue(index);
+        if (value == null) {
+            throw new NullException("Элемент с индексом " + index + " равен null");
+        }
+        if (!(value instanceof Boolean)) {
+            throw new TypeException("Элемент с индексом " + index + ": ожидался boolean");
+        }
+        else {
+            return (Boolean) value;
+        }
+    }
+
+    public boolean isInt(int index) {
+        if (index < 0 || index >= values.size()) {
+            return false;
+        }
+        Object value = values.get(index);
+        if (value instanceof Integer) {
+            return true;
+        }
+        return false;
+    }
+
+    public boolean isString(int index) {
+        if (index < 0 || index >= values.size()) {
+            return false;
+        }
+        Object value = values.get(index);
+        if (value instanceof String) {
+            return true;
+        }
+        return false;
+    }
+
+    public boolean isBoolean(int index) {
+        if (index < 0 || index >= values.size()) {
+            return false;
+        }
+        Object value = values.get(index);
+        if (value instanceof Boolean) {
+            return true;
+        }
+        return false;
+    }
 }
