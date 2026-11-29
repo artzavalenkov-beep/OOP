@@ -8,4 +8,11 @@ public class JsonArray {
     public int size() {
         return values.size();
     }
+
+    private  Object getValue(int index) {
+        if (index >= values.size() || index < 0) {
+            throw new IndexOutBoundsException("индекс" + index + " выходит за границы массива" +values.size());
+        }
+        return values.get(index);
+    }
 }
