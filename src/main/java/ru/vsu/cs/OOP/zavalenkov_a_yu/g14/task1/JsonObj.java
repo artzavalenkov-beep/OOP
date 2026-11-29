@@ -5,7 +5,13 @@ import java.util.*;
 public class JsonObj {
     private final Map<String,String> values = new LinkedHashMap<>();
 
-    public void put(String key, String value) {
-        values.put(key, value);
+    private Object getValue(String key){
+        if(!values.containsKey(key)){
+            throw new NotFoundKeyExeption("ключ не найден");
+        }
+        else{
+            return values.get(key);
+        }
     }
+
 }
