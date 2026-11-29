@@ -3,7 +3,7 @@ package ru.vsu.cs.OOP.zavalenkov_a_yu.g14.task1;
 import java.util.*;
 
 public class JsonObj {
-    private final Map<String,String> values = new LinkedHashMap<>();
+    private final Map<String,Object> values = new LinkedHashMap<>();
 
     private Object getValue(String key){
         if(!values.containsKey(key)){
@@ -52,6 +52,13 @@ public class JsonObj {
         }
     }
 
-
-
+    public boolean isInt(String key) {
+        return values.get(key) instanceof Integer;
+    }
+    public boolean isString(String key) {
+        return values.get(key) instanceof String;
+    }
+    public boolean isBoolean(String key) {
+        return values.get(key) instanceof Boolean;
+    }
 }
