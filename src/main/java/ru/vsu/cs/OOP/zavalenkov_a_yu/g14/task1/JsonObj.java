@@ -12,6 +12,46 @@ public class JsonObj {
         else{
             return values.get(key);
         }
+
     }
+
+    public int getInt(String key){
+        Object  value = getValue(key);
+        if(value == null){
+            throw new RuntimeException("Ключ = null");
+        }
+        if(value instanceof Integer){
+            return (Integer)value;
+        }
+        else{
+            throw new TypeException("Ключ" + key + "ожидался другой тип");
+        }
+    }
+
+    public String getString(String key) {
+        Object value = getValue(key);
+        if (value == null) {
+            throw new RuntimeException("Ключ = null");
+        }
+        if (value instanceof String) {
+            return (String) value;
+        } else {
+            throw new TypeException("Ключ" + key + "ожидался другой тип");
+        }
+    }
+
+    public Boolean getBoolean(String key) {
+        Object value = getValue(key);
+        if (value == null) {
+            throw new RuntimeException("Ключ = null");
+        }
+        if (value instanceof Boolean) {
+            return (Boolean) value;
+        } else {
+            throw new TypeException("Ключ" + key + "ожидался другой тип");
+        }
+    }
+
+
 
 }
