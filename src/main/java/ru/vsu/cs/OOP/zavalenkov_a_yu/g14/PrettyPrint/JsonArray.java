@@ -1,4 +1,4 @@
-package ru.vsu.cs.OOP.zavalenkov_a_yu.g14.task1;
+package ru.vsu.cs.OOP.zavalenkov_a_yu.g14.PrettyPrint;
 
 import java.util.*;
 
@@ -7,6 +7,10 @@ public class JsonArray {
 
     public int size() {
         return values.size();
+    }
+
+    public void add(Object value) {
+        values.add(value);
     }
 
     private  Object getValue(int index) {
