@@ -54,6 +54,32 @@ public class JsonArray {
         }
     }
 
+    public JsonObj getObject(int index) {
+        Object value = getValue(index);
+        if (value == null) {
+            throw new NullException("Значение ключа = null");
+        }
+        if (value instanceof JsonObj) {
+            return (JsonObj) value;
+        }
+        else {
+            throw new TypeException("Ключ" + index + "ожидался другой тип");
+        }
+    }
+
+    public JsonArray getArray(int index) {
+        Object value = getValue(index);
+        if (value == null) {
+            throw new NullException("Значение ключа = null");
+        }
+        if (value instanceof JsonArray) {
+            return (JsonArray) value;
+        }
+        else {
+            throw new TypeException("Ключ" + index + "ожидался другой тип");
+        }
+    }
+
     public boolean isInt(int index) {
         if (index < 0 || index >= values.size()) {
             return false;
@@ -82,6 +108,28 @@ public class JsonArray {
         }
         Object value = values.get(index);
         if (value instanceof Boolean) {
+            return true;
+        }
+        return false;
+    }
+
+    public boolean isObject(int index) {
+        if (index < 0 || index >= values.size()) {
+            return false;
+        }
+        Object value = values.get(index);
+        if (value instanceof JsonObj) {
+            return true;
+        }
+        return false;
+    }
+
+    public boolean isArray(int index) {
+        if (index < 0 || index >= values.size()) {
+            return false;
+        }
+        Object value = values.get(index);
+        if (value instanceof JsonArray) {
             return true;
         }
         return false;
