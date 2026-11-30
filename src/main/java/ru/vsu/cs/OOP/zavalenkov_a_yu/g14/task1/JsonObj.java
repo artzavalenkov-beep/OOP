@@ -5,6 +5,10 @@ import java.util.*;
 public class JsonObj {
     private final Map<String,Object> values = new LinkedHashMap<>();
 
+    void put(String key, Object value) {
+        values.put(key, value);
+    }
+
     private Object getValue(String key){
         if(!values.containsKey(key)){
             throw new NotFoundKeyExeption("ключ не найден");
@@ -52,13 +56,78 @@ public class JsonObj {
         }
     }
 
+    public JsonObj getObject(String key) {
+        Object value = getValue(key);
+        if (value == null) {
+            throw new NullException("Значение ключа = null");
+        }
+        if (value instanceof JsonObj) {
+            return (JsonObj) value;
+        }
+        else {
+            throw new TypeException("Ключ" + key + "ожидался другой тип");
+        }
+    }
+
+    public JsonArray getArray(String key) {
+        Object value = getValue(key);
+        if (value == null) {
+            throw new NullException("Значение ключа = null");
+        }
+        if (value instanceof JsonArray) {
+            return (JsonArray) value;
+        }
+        else {
+            throw new TypeException("Ключ" + key + "ожидался другой тип");
+        }
+    }
+
     public boolean isInt(String key) {
-        return values.get(key) instanceof Integer;
+        Object value = getValue(key);
+        if (value instanceof Integer) {
+            return true;
+        }
+        else {
+            return false;
+        }
     }
+
     public boolean isString(String key) {
-        return values.get(key) instanceof String;
+        Object value = getValue(key);
+        if (value instanceof String) {
+            return true;
+        } else {
+            return false;
+        }
     }
+
     public boolean isBoolean(String key) {
-        return values.get(key) instanceof Boolean;
+        Object value = getValue(key);
+        if (value instanceof Boolean) {
+            return true;
+        } else {
+            return false;
+        }
     }
+
+    public boolean isObject(String key) {
+        Object value = getValue(key);
+        if (value instanceof JsonObj) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+
+    public boolean isArray(String key) {
+        Object value = getValue(key);
+        if (value instanceof JsonArray) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+
 }
