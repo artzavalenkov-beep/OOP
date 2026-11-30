@@ -24,18 +24,20 @@ public class JsonParser {
         return text.charAt(current);
     }
 
-    private void skipWhitespace() {
+    private void skipSpace() {
         while (!isEnd()) {
-            char currentSymbol = text.charAt(current);
-            if (!Character.isWhitespace(currentSymbol)) {
+            char symbol = currentChar();
+            if (symbol == ' ' || symbol == '\n' || symbol == '\r' || symbol == '\t') {
+                current++;
+            } else {
                 break;
             }
-            current++;
         }
     }
 
+
     private void expect(char expected) {
-        skipWhitespace();
+        skipSpace();
         char actual = currentChar();
         if (actual != expected) {
             throw new TypeException(" ожидался символ " + expected + ", но найден " + actual);
@@ -90,5 +92,26 @@ public class JsonParser {
                 result.append(symbol);
             }
         }
+    }
+    private int parseInt() {
+        skipSpace();
+        int sign = 1;
+        int result = 0;
+
+        if (currentChar() == '-') {
+            sign = -1;
+            current++;
+        }
+        while (!isEnd()) {
+            char symbol = currentChar();
+            if (symbol < '0' || symbol > '9') {
+                break;
+            }
+            int digit = "0123456789".indexOf(symbol);
+            result = result * 10 + digit;
+            current++;
+        }
+        return result * sign;
+
     }
 }
