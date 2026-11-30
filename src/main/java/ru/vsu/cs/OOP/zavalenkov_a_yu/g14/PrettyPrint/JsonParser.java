@@ -1,5 +1,94 @@
 package ru.vsu.cs.OOP.zavalenkov_a_yu.g14.PrettyPrint;
 
 public class JsonParser {
-    
+
+    private final String text;
+    private int current;
+
+    public JsonParser(String text) {
+        if (text == null) {
+            throw new NullException("строка не может быть null");
+        }
+        this.text = text;
+        this.current = 0;
+    }
+
+    private boolean isEnd() {
+        return current >= text.length();
+    }
+
+    private char currentChar() {
+        if (isEnd()) {
+            throw new IndexOutBoundsException("Неожиданный конец строки");
+        }
+        return text.charAt(current);
+    }
+
+    private void skipWhitespace() {
+        while (!isEnd()) {
+            char currentSymbol = text.charAt(current);
+            if (!Character.isWhitespace(currentSymbol)) {
+                break;
+            }
+            current++;
+        }
+    }
+
+    private void expect(char expected) {
+        skipWhitespace();
+        char actual = currentChar();
+        if (actual != expected) {
+            throw new TypeException(" ожидался символ " + expected + ", но найден " + actual);
+        }
+        current++;
+    }
+
+    private String parseString() {
+        expect('"');
+        StringBuilder result = new StringBuilder();
+
+        while (true) {
+            char symbol = currentChar();
+            current++;
+
+            if (symbol == '"') {
+                return result.toString();
+            }
+            if (symbol == '\\') {
+                char escaped = currentChar();
+                current++;
+
+                switch (escaped) {
+                    case '"':
+                        result.append('"');
+                        break;
+                    case '\\':
+                        result.append('\\');
+                        break;
+                    case '/':
+                        result.append('/');
+                        break;
+                    case 'b':
+                        result.append('\b');
+                        break;
+                    case 'f':
+                        result.append('\f');
+                        break;
+                    case 'n':
+                        result.append('\n');
+                        break;
+                    case 'r':
+                        result.append('\r');
+                        break;
+                    case 't':
+                        result.append('\t');
+                        break;
+                    default:
+                        throw new ParseException("Ошибка парсинга");
+                }
+            } else {
+                result.append(symbol);
+            }
+        }
+    }
 }
