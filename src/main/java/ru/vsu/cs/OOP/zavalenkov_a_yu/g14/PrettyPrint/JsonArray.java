@@ -138,4 +138,25 @@ public class JsonArray {
         }
         return false;
     }
+
+    @Override
+    public String toString() {
+        String result = "[";
+
+        for (int i = 0; i < values.size(); i++) {
+            if (i > 0) {
+                result += ",";
+            }
+            Object value = values.get(i);
+            if (value == null) {
+                result += "null";
+            } else if (value instanceof String) {
+                result += "\"" + value + "\"";
+            } else {
+                result += value.toString();
+            }
+        }
+        result += "]";
+        return result;
+    }
 }

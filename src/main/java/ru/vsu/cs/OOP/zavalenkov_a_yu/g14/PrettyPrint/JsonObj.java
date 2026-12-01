@@ -130,4 +130,27 @@ public class JsonObj {
         }
     }
 
+    @Override
+    public String toString() {
+        String result = "{";
+        boolean first = true;
+
+        for (String key : values.keySet()) {
+            if (!first) {
+                result += ",";
+            }
+            first = false;
+            Object value = values.get(key);
+            result += "\"" + key + "\":";
+            if (value == null) {
+                result += "null";
+            } else if (value instanceof String) {
+                result += "\"" + value + "\"";
+            } else {
+                result += value.toString();
+            }
+        }
+        result += "}";
+        return result;
+    }
 }

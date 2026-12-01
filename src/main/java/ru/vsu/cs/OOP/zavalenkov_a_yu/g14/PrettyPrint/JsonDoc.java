@@ -10,4 +10,14 @@ public class JsonDoc {
     public JsonObj getRoot() {
         return root;
     }
+
+    @Override
+    public String toString() {
+        PrettyJson format = new PrettyJson("    ", "\n");
+        return format.format(root.toString());
+    }
+
+    public void print() {
+        System.out.println(toString());
+    }
 }
