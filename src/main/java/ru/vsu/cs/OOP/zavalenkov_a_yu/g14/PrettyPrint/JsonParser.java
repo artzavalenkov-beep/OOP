@@ -112,6 +112,45 @@ public class JsonParser {
             current++;
         }
         return result * sign;
+    }
 
+    private Object parseLiteral() {
+        skipSpace();
+        String word = "";
+
+        while (!isEnd()) {
+            char symbol = currentChar();
+            if (symbol < 'a' || symbol > 'z') {
+                break;
+            }
+            word = word + symbol;
+            current++;
+        }
+        switch (word) {
+            case "true":
+                return true;
+            case "false":
+                return false;
+            case "null":
+                return null;
+            default:
+                throw new ParseException(word);
+        }
+    }
+
+    private Object parseValue() {
+        skipSpace();
+        char symbol = currentChar();
+        if (symbol == '"') {
+            return parseString();
+        }
+
+        if (symbol == '-' || (symbol >= '0' && symbol <= '9')) {
+            return parseInt();
+        }
+        if (symbol == 't' || symbol == 'f' || symbol == 'n') {
+            return parseLiteral();
+        }
+        throw new TypeException("Не известный тип данных");
     }
 }
