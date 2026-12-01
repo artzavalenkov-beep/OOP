@@ -184,4 +184,7 @@ public class JsonParser {
             current++;
         }
     }
+    public JsonObj parseDocument() {
+        return parseObject();
+    }
 }
