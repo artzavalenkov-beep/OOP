@@ -151,6 +151,37 @@ public class JsonParser {
         if (symbol == 't' || symbol == 'f' || symbol == 'n') {
             return parseLiteral();
         }
+        if (symbol == '{') {
+            return parseObject();
+        }
         throw new TypeException("Не известный тип данных");
+    }
+
+    private JsonObj parseObject() {
+        JsonObj object = new JsonObj();
+        expect('{');
+        skipSpace();
+        if (currentChar() == '}') {
+            current++;
+            throw  new NullException("Строка пустая");
+        }
+
+        while (true) {
+            String key = parseString();
+            expect(':');
+            Object value = parseValue();
+            object.put(key, value);
+            skipSpace();
+            char symbol = currentChar();
+
+            if (symbol == '}') {
+                current++;
+                return object;
+            }
+            if (symbol != ',') {
+                throw new ParseException("ожидалась ',' или '}'");
+            }
+            current++;
+        }
     }
 }
