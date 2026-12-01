@@ -138,25 +138,6 @@ public class JsonParser {
         }
     }
 
-    private Object parseValue() {
-        skipSpace();
-        char symbol = currentChar();
-        if (symbol == '"') {
-            return parseString();
-        }
-
-        if (symbol == '-' || (symbol >= '0' && symbol <= '9')) {
-            return parseInt();
-        }
-        if (symbol == 't' || symbol == 'f' || symbol == 'n') {
-            return parseLiteral();
-        }
-        if (symbol == '{') {
-            return parseObject();
-        }
-        throw new TypeException("Не известный тип данных");
-    }
-
     private JsonObj parseObject() {
         JsonObj object = new JsonObj();
         expect('{');
@@ -184,6 +165,55 @@ public class JsonParser {
             current++;
         }
     }
+
+    private JsonArray parseArray() {
+        JsonArray array = new JsonArray();
+        expect('[');
+        skipSpace();
+        if (currentChar() == ']') {
+            current++;
+            return array;
+        }
+
+        while (true) {
+            Object value = parseValue();
+            array.add(value);
+            skipSpace();
+            char symbol = currentChar();
+
+            if (symbol == ']') {
+                current++;
+                return array;
+            }
+            if (symbol != ',') {
+                throw new ParseException("Ожидалась ',' или ']'");
+            }
+            current++;
+        }
+    }
+
+    private Object parseValue() {
+        skipSpace();
+        char symbol = currentChar();
+        
+        if (symbol == '"') {
+            return parseString();
+        }
+        if (symbol == '-' || (symbol >= '0' && symbol <= '9')) {
+            return parseInt();
+        }
+        if (symbol == 't' || symbol == 'f' || symbol == 'n') {
+            return parseLiteral();
+        }
+        if (symbol == '{') {
+            return parseObject();
+        }
+        if (symbol == '[') {
+            return parseArray();
+        }
+        throw new TypeException("Не известный тип данных");
+    }
+
     public JsonObj parseDocument() {
         return parseObject();
     }
